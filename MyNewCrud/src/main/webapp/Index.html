@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>Employee Management</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 30px;
+      line-height: 1.6;
+    }
+     .forme {
+  width: 500px;
+  margin: 40px auto;
+  padding: 20px;
+  border: 2px solid black;
+  border-radius: 8px;
+  background: lightblue;
+  font-family: Arial, sans-serif;
+}
+
+.field-row {
+  display: flex;
+  align-items: center;
+  gap: 10px; /* space between items */
+  margin: 10px 0;
+  font-family: Arial, sans-serif;
+}
+
+.field-row label {
+  margin-right: 5px;
+}
+
+.field-row input[type="text"] {
+  padding: 5px;
+  max-width:auto;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+}
+
+    form {
+      border: 2px solid red;
+      padding: 20px;
+      margin-bottom: 30px;
+      border-radius: 8px;
+      width: 350px;
+      margin:0px auto 30px auto;
+        }
+
+    input[type="text"],
+    input[type="number"],
+    input[type="datetime-local"] {
+      width: 100%;
+      margin: 5px 0 10px 0;
+      border:none;
+      border-bottom:1px solid green;
+      padding: 8px;
+      box-sizing: border-box;
+      outline:none;
+    }
+
+    input[type="submit"] {
+      background-color: #007BFF;
+      color: white;
+      border: none;
+      padding: 10px 15px;
+      cursor: pointer;
+      border-radius: 5px;
+    }
+
+    input[type="submit"]:hover {
+      background-color: #0056b3;
+    }
+
+    h1 {
+      color: #333;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Insert Form -->
+  <form action="InserEmployees.jsp" method="POST">
+    <h1>Insert Employee</h1>
+    <input type="text" name="firstName" placeholder="First Name" required><br>
+    <input type="text" name="lastName" placeholder="Last Name" required><br>
+    <input type="number" name="age" placeholder="Age" required><br>
+    <input type="text" name="phone_number" placeholder="Phone Number" required><br>
+    <input type="datetime-local" name="join_date" required><br>
+    <input type="submit" value="Submit">
+  </form>
+
+  <!-- Update Form -->
+ 
+
+<sql:setDataSource 
+    var="myDB" 
+    driver="com.mysql.cj.jdbc.Driver" 
+    url="jdbc:mysql://localhost:3306/myjava" 
+    user="root" 
+    password="mini1307" 
+/>
+
+<sql:query dataSource="${myDB}" var="ids">
+    SELECT id FROM employees;
+</sql:query>
+
+<form action="UpdateEmployees.jsp" method="POST" class="forme">
+  <h1>Update Record Form</h1>
+
+  <label for="myId">Select Employee ID:</label>
+  <select name="myId" id="myId" required>
+    <c:forEach var="myId" items="${ids.rows}">
+      <option value="${myId.id}">${myId.id}</option>
+    </c:forEach>
+  </select>
+
+  <div class="field-row">
+    <label>Field</label><input type="checkbox" name="updateFirstName">
+    <label>firstName</label>
+    <label>value</label><input type="text" name="firstNameValue">
+  </div>
+
+  <div class="field-row">
+    <label>Field</label><input type="checkbox" name="updateLastName">
+    <label>lastName</label>
+    <label>value</label><input type="text" name="lastNameValue">
+  </div>
+
+  <div class="field-row">
+    <label>Field</label><input type="checkbox" name="updatePhone">
+    <label>phone_number</label>
+    <label>value</label><input type="text" name="phoneValue">
+  </div>
+
+  <div class="field-row">
+    <label>Field</label><input type="checkbox" name="updateAge">
+    <label>age</label>
+    <label>value</label><input type="number" name="ageValue">
+  </div>
+
+  <div class="field-row">
+    <label>Field</label><input type="checkbox" name="updateJoinDate">
+    <label>join_date</label>
+    <label>value</label><input type="datetime-local" name="joinDateValue">
+  </div>
+
+  <input type="submit" value="Submit">
+</form>
+
+</body>
+</html>
